@@ -1,5 +1,5 @@
 use limbo_server::id::IdSource;
-use rand::Rng;
+use rand::RngExt;
 use uuid::Uuid;
 
 /// The production [`IdSource`], drawing from the thread-local generator.

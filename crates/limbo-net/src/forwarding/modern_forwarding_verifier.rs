@@ -1,6 +1,6 @@
 use std::fmt;
 
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use limbo_protocol::buffer::ProtocolRead;
 use sha2::Sha256;
 
