@@ -1,5 +1,5 @@
 use bytes::BytesMut;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use limbo_protocol::buffer::{PacketDecodeError, ProtocolWrite};
 use sha2::Sha256;
 use uuid::Uuid;
