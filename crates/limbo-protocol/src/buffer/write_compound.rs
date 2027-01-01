@@ -1,7 +1,7 @@
 use crate::version::ProtocolVersion;
 use bytes::BufMut;
-use valence_nbt::Compound;
 use valence_nbt::binary::{to_binary, written_size};
+use valence_nbt::{Compound, Value};
 
 use crate::buffer::nbt_encode_error::NbtEncodeError;
 
@@ -18,6 +18,29 @@ fn encode_named_root(compound: &Compound) -> Result<Vec<u8>, NbtEncodeError> {
     Ok(encoded)
 }
 
+fn write_root<B>(
+    buffer: &mut B,
+    named: &[u8],
+    version: ProtocolVersion,
+) -> Result<(), NbtEncodeError>
+where
+    B: BufMut + ?Sized,
+{
+    if version < ProtocolVersion::V1_20_2 {
+        buffer.put_slice(named);
+        return Ok(());
+    }
+
+    match (named.first(), named.get(NAMED_ROOT_HEADER_LEN..)) {
+        (Some(&root_tag), Some(body)) => {
+            buffer.put_u8(root_tag);
+            buffer.put_slice(body);
+            Ok(())
+        }
+        _ => Err(NbtEncodeError::MalformedRootHeader),
+    }
+}
+
 /// Appends `compound` to `buffer` in the shape `version` expects.
 ///
 /// Ports Java's `ByteMessage.writeCompoundTag`. Up to 1.20, a compound on the wire is
@@ -31,19 +54,34 @@ pub fn write_compound<B>(
 where
     B: BufMut + ?Sized,
 {
-    let named = encode_named_root(compound)?;
+    write_root(buffer, &encode_named_root(compound)?, version)
+}
 
-    if version < ProtocolVersion::V1_20_2 {
-        buffer.put_slice(&named);
-        return Ok(());
+/// Like [`write_compound`], for a root of any type.
+///
+/// The encoder only accepts a compound as the root, so any other value is encoded as the
+/// single, empty-named field of a compound: between that compound's header and its end tag
+/// lie exactly the bytes of a named root.
+pub fn write_nbt_value<B>(
+    buffer: &mut B,
+    value: &Value,
+    version: ProtocolVersion,
+) -> Result<(), NbtEncodeError>
+where
+    B: BufMut + ?Sized,
+{
+    if let Value::Compound(compound) = value {
+        return write_compound(buffer, compound, version);
     }
 
-    match (named.first(), named.get(NAMED_ROOT_HEADER_LEN..)) {
-        (Some(&root_tag), Some(body)) => {
-            buffer.put_u8(root_tag);
-            buffer.put_slice(body);
-            Ok(())
-        }
-        _ => Err(NbtEncodeError::MalformedRootHeader),
-    }
+    let mut holder = Compound::new();
+    holder.insert("", value.clone());
+    let encoded = encode_named_root(&holder)?;
+
+    let end_tag = encoded.len().saturating_sub(1);
+    let named = encoded
+        .get(NAMED_ROOT_HEADER_LEN..end_tag)
+        .ok_or(NbtEncodeError::MalformedRootHeader)?;
+
+    write_root(buffer, named, version)
 }
