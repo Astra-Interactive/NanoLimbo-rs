@@ -7,7 +7,7 @@ use crate::serverbound::ClientIntent;
 ///
 /// Proxies pack forwarded player data into this field separated by NUL bytes, so it runs
 /// far longer than a hostname would.
-const MAX_HOST_LENGTH: usize = 255;
+const MAX_HOST_LENGTH: usize = 32767;
 
 /// The first packet of every connection, naming the protocol version and what follows.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -58,6 +58,9 @@ pub static SUPPORTED: &[VersionDescriptor] = &[
     VersionDescriptor::new(ProtocolVersion::V1_21_11, "1.21.11"),
     VersionDescriptor::new(ProtocolVersion::V26_1, "26.1"),
     VersionDescriptor::new(ProtocolVersion::V26_2, "26.2"),
+    VersionDescriptor::new(ProtocolVersion::V26_3, "26.3"),
+    VersionDescriptor::new(ProtocolVersion::V26_4, "26.4"),
+    VersionDescriptor::new(ProtocolVersion::V26_4_1, "26.4.1"),
 ];
 
 /// A Minecraft protocol version the server is known to support.
@@ -176,6 +179,9 @@ impl ProtocolVersion {
     pub const V26_1: Self = Self(775);
     /// Minecraft 26.2.
     pub const V26_2: Self = Self(776);
+    pub const V26_3: Self = Self(777);
+    pub const V26_4: Self = Self(778);
+    pub const V26_4_1: Self = Self(779);
 
     /// Oldest supported release, and the fallback layout used to reject a client
     /// whose protocol number is unknown.
@@ -183,7 +189,7 @@ impl ProtocolVersion {
 
     /// Newest supported release. Reported in the status response when info forwarding
     /// hides the client's real version.
-    pub const MAX: Self = Self::V26_2;
+    pub const MAX: Self = Self::V26_4_1;
 
     /// Resolves a protocol number received in a handshake.
     ///

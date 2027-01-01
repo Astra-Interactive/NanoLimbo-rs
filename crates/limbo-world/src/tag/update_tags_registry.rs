@@ -17,6 +17,16 @@ use crate::tag::UpdateTagsError;
 /// client reaches them.
 pub(crate) static TAG_LADDER: &[ResourceSelection] = &[
     ResourceSelection::new(
+        "tags_26_4.nbt",
+        include_bytes!("../../resources/dimension/tags_26_4.nbt"),
+        VersionMatch::AtLeast(ProtocolVersion::V26_4),
+    ),
+    ResourceSelection::new(
+        "tags_26_3.nbt",
+        include_bytes!("../../resources/dimension/tags_26_3.nbt"),
+        VersionMatch::AtLeast(ProtocolVersion::V26_3),
+    ),
+    ResourceSelection::new(
         "tags_26_2.nbt",
         include_bytes!("../../resources/dimension/tags_26_2.nbt"),
         VersionMatch::AtLeast(ProtocolVersion::V26_2),

@@ -7,7 +7,7 @@
     "exported_at": "2026-09-08T00:00:00+00:00",
     "name": "NanoLimbo-rs",
     "author": "r.makeev@flipper.net",
-    "description": "A tiny, fast Minecraft limbo server written in Rust. Keeps players connected while your real server restarts - 51 protocol versions, Minecraft 1.7.2 (protocol 4) through 26.2 (protocol 776), from one static binary and a few megabytes of RAM.",
+    "description": "A tiny, fast Minecraft limbo server written in Rust. Keeps players connected while your real server restarts - 54 protocol versions, Minecraft 1.7.2 (protocol 4) through 26.4.1 (protocol 779), from one static binary and a few megabytes of RAM.",
     "features": null,
     "docker_images": {
         "ghcr.io\/parkervcp\/yolks:alpine": "ghcr.io\/parkervcp\/yolks:alpine"

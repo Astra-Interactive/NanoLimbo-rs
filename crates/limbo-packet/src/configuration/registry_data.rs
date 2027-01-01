@@ -1,5 +1,5 @@
 use bytes::BufMut;
-use limbo_protocol::buffer::ProtocolWrite;
+use limbo_protocol::buffer::{ProtocolWrite, write_nbt_value};
 use limbo_protocol::packet::PacketKind;
 use limbo_protocol::version::ProtocolVersion;
 use limbo_world::write_compound;
@@ -26,13 +26,6 @@ fn entry_name(entry: &Compound) -> Option<&str> {
     }
 }
 
-fn entry_element(entry: &Compound) -> Option<&Compound> {
-    match entry.get("element") {
-        Some(Value::Compound(element)) => Some(element),
-        _ => None,
-    }
-}
-
 /// The registries the client is missing, in whichever of the two shapes it reads.
 ///
 /// One packet, two payloads: 1.20.2 hands over the entire dimension codec at once, and
@@ -53,7 +46,7 @@ impl<'a> RegistryData<'a> {
     /// Splits a dimension codec into the per-registry packets a 1.20.5 client expects,
     /// in the order the codec declares them.
     ///
-    /// An entry with no `element` compound is announced by name only, which tells the
+    /// An entry with no `element` is announced by name only, which tells the
     /// client to keep whatever its own data pack defines.
     pub fn split_codec(codec: &'a Compound) -> Vec<Self> {
         codec
@@ -65,7 +58,7 @@ impl<'a> RegistryData<'a> {
                     .filter_map(|entry| {
                         Some(RegistryEntry {
                             name: entry_name(entry)?,
-                            element: entry_element(entry),
+                            element: entry.get("element"),
                         })
                     })
                     .collect(),
@@ -90,7 +83,7 @@ impl<'a> RegistryData<'a> {
             match entry.element {
                 Some(element) => {
                     buffer.put_u8(1);
-                    write_compound(buffer, element, version)?;
+                    write_nbt_value(buffer, element, version)?;
                 }
                 None => buffer.put_u8(0),
             }

@@ -51,6 +51,9 @@ impl ClientboundPacket for LoginSuccess<'_> {
         if version >= ProtocolVersion::V26_2 {
             buffer.write_uuid(self.session_id);
         }
+        if version >= ProtocolVersion::V26_4 {
+            buffer.put_u8(0);
+        }
 
         Ok(())
     }

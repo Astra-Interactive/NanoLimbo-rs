@@ -6,13 +6,13 @@
 
 **A tiny, fast Minecraft limbo server written in Rust.**
 
-Keeps players connected while your real server restarts — 51 protocol versions,
+Keeps players connected while your real server restarts — 54 protocol versions,
 one static binary, a few megabytes of RAM.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/Astra-Interactive/NanoLimbo-rs/release-main.yml?branch=master&label=build&logo=github)](https://github.com/Astra-Interactive/NanoLimbo-rs/actions)
 [![Release](https://img.shields.io/github/v/release/Astra-Interactive/NanoLimbo-rs?sort=semver&logo=github)](https://github.com/Astra-Interactive/NanoLimbo-rs/releases)
 [![Container](https://img.shields.io/badge/ghcr.io-nanolimbo--rs-2496ED?logo=docker&logoColor=white)](https://github.com/Astra-Interactive/NanoLimbo-rs/pkgs/container/nanolimbo-rs)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.7.2%20%E2%80%93%2026.2-52A535?logo=minecraft&logoColor=white)](#-supported-versions)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.7.2%20%E2%80%93%2026.4.1-52A535?logo=minecraft&logoColor=white)](#-supported-versions)
 [![Rust](https://img.shields.io/badge/rust-1.93-CE422B?logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
 
@@ -32,22 +32,22 @@ cannot talk its way out of.
 | No `unsafe`                     | `unsafe_code = "forbid"`, workspace-wide                                                        |
 | Errors are values               | `Result` + a domain error enum per layer, `From` at every boundary                              |
 | Network input is hostile        | no indexing, no unchecked length, no overflow; a bad packet closes one connection               |
-| Domain owns no I/O              | protocol, text, world, packet hold no socket and no clock — so 51 versions replay in unit tests |
+| Domain owns no I/O              | protocol, text, world, packet hold no socket and no clock — so 54 versions replay in unit tests |
 | DI by hand                      | no globals, no locator; the binary is the only place anything is constructed                    |
 | Deterministic by design         | ids and time come from injected `IdSource` / `Clock` ports                                      |
 | Types, not primitives           | `ProtocolVersion` not `i32`, `Duration` not `u64` ms, named structs not tuples                  |
 | One type per file               | explicit imports, dependency-ordered declarations, no `#[allow(dead_code)]`                     |
 | Tests state contracts           | `given_when_then`, fakes not mocks, every version-gated branch at `V` and `V - 1`               |
-| Trust nothing                   | `rustfmt`, `clippy -D warnings`, 330 tests, byte-for-byte fixtures from the Java build          |
+| Trust nothing                   | `rustfmt`, `clippy -D warnings`, 344 tests, byte-for-byte fixtures from the Java build          |
 
 ## ✨ Why this one
 
 - 🪶 **Small.** ~4 MB idle in a container, ~57 KB per player. A `scratch` image with nothing in it but the binary.
-- 🎮 **51 protocol versions**, 1.7.2 through 26.2 — from one build, no version-specific jars.
+- 🎮 **54 protocol versions**, 1.7.2 through 26.4.1 — from one build, no version-specific jars.
 - 🔁 **Drop-in.** Reads the Java NanoLimbo `settings.yml` unchanged. Point it at your existing file and it starts.
 - 🔀 **All four forwarding modes:** `NONE`, `LEGACY` (BungeeCord), `MODERN` (Velocity), `BUNGEE_GUARD`.
 - 🛡️ **No `unsafe` anywhere** — `unsafe_code = "forbid"` workspace-wide, and no panicking path reachable from network input.
-- ✅ **330 tests**, including byte-level parity against dumps taken from the Java build.
+- ✅ **344 tests**, including byte-level parity against dumps taken from the Java build.
 - 🐳 **Statically linked**, unprivileged, multi-arch (amd64 + arm64) images on GHCR.
 
 No world, no physics, no inventory — that is the point.
@@ -98,11 +98,11 @@ defaults as the Java build — it binds **`localhost:65535`**, so set `bind.ip` 
 
 |                 |                                                        |
 |-----------------|--------------------------------------------------------|
-| **Range**       | 1.7.2 (protocol 4) → 26.2 (protocol 776)               |
-| **Count**       | 51 versions, all reaching the play phase               |
+| **Range**       | 1.7.2 (protocol 4) → 26.4.1 (protocol 779)             |
+| **Count**       | 54 versions, all reaching the play phase               |
 | **Forwarding**  | `NONE`, `LEGACY`, `MODERN` (Velocity), `BUNGEE_GUARD`  |
 | **Config**      | byte-compatible with the Java `settings.yml`           |
-| **Verified by** | 330 tests + golden fixtures dumped from the Java build |
+| **Verified by** | 344 tests + golden fixtures dumped from the Java build |
 
 ## 🖥️ Console commands
 
@@ -225,7 +225,7 @@ pterodactyl/eggs/  panel eggs, Alpine and Debian
 ```
 
 Everything except `nanolimbo` and `limbo-bench` holds no sockets and no clock, so the
-whole login sequence is replayed for all 51 versions in unit tests that run in
+whole login sequence is replayed for all 54 versions in unit tests that run in
 milliseconds.
 
 </details>

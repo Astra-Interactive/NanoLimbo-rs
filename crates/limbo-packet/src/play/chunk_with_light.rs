@@ -141,16 +141,36 @@ impl ChunkWithLight<'_> {
         }
     }
 
-    /// Light: nothing is lit and nothing is dark, so only the "block light is empty"
-    /// mask carries any bits.
-    fn write_light<B>(buffer: &mut B, sections: i32)
+    fn write_bit_set<B>(buffer: &mut B, version: ProtocolVersion, words: &[i64])
     where
         B: BufMut + ?Sized,
     {
-        buffer.write_long_array(&[]);
-        buffer.write_long_array(&[]);
-        buffer.write_long_array(&[]);
-        buffer.write_long_array(&filled_bit_set(sections + LIGHT_SECTIONS_MARGIN));
+        if version < ProtocolVersion::V26_3 {
+            buffer.write_long_array(words);
+            return;
+        }
+
+        let mut bytes: Vec<u8> = words.iter().flat_map(|word| word.to_le_bytes()).collect();
+        while bytes.last() == Some(&0) {
+            bytes.pop();
+        }
+
+        buffer.write_var_int(bytes.len() as i32);
+        buffer.put_slice(&bytes);
+    }
+
+    /// Light: nothing is lit and nothing is dark, so only the "block light is empty"
+    /// mask carries any bits.
+    fn write_light<B>(buffer: &mut B, version: ProtocolVersion, sections: i32)
+    where
+        B: BufMut + ?Sized,
+    {
+        let empty_block_light = filled_bit_set(sections + LIGHT_SECTIONS_MARGIN);
+
+        Self::write_bit_set(buffer, version, &[]);
+        Self::write_bit_set(buffer, version, &[]);
+        Self::write_bit_set(buffer, version, &[]);
+        Self::write_bit_set(buffer, version, &empty_block_light);
 
         buffer.write_var_int(0);
         buffer.write_var_int(0);
@@ -177,7 +197,7 @@ impl ClientboundPacket for ChunkWithLight<'_> {
         // No block entities.
         buffer.write_var_int(0);
 
-        Self::write_light(buffer, sections);
+        Self::write_light(buffer, version, sections);
 
         Ok(())
     }

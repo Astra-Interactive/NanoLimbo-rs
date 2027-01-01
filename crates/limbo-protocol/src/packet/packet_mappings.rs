@@ -8,7 +8,7 @@ use crate::version::ProtocolVersion;
 pub(crate) static HANDSHAKING_SERVERBOUND: &[PacketMapping] = &[PacketMapping::new(
     PacketKind::Handshake,
     0x00,
-    VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+    VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
 )];
 
 pub(crate) static HANDSHAKING_CLIENTBOUND: &[PacketMapping] = &[];
@@ -17,12 +17,12 @@ pub(crate) static STATUS_SERVERBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::StatusRequest,
         0x00,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::StatusPing,
         0x01,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -30,12 +30,12 @@ pub(crate) static STATUS_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::StatusResponse,
         0x00,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::StatusPing,
         0x01,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -43,17 +43,17 @@ pub(crate) static LOGIN_SERVERBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::LoginStart,
         0x00,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::LoginPluginResponse,
         0x02,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::LoginAcknowledged,
         0x03,
-        VersionRange::new(ProtocolVersion::V1_20_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_2, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -61,17 +61,17 @@ pub(crate) static LOGIN_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::LoginDisconnect,
         0x00,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::LoginSuccess,
         0x02,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::LoginPluginRequest,
         0x04,
-        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -86,7 +86,7 @@ pub(crate) static CONFIGURATION_SERVERBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::PluginMessage,
         0x02,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::FinishConfiguration,
@@ -96,7 +96,7 @@ pub(crate) static CONFIGURATION_SERVERBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::FinishConfiguration,
         0x03,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::KeepAlive,
@@ -106,12 +106,12 @@ pub(crate) static CONFIGURATION_SERVERBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::KeepAlive,
         0x04,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::KnownPacks,
         0x07,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -124,7 +124,7 @@ pub(crate) static CONFIGURATION_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::PluginMessage,
         0x01,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::Disconnect,
@@ -134,7 +134,7 @@ pub(crate) static CONFIGURATION_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::Disconnect,
         0x02,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::FinishConfiguration,
@@ -144,7 +144,7 @@ pub(crate) static CONFIGURATION_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::FinishConfiguration,
         0x03,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::KeepAlive,
@@ -154,7 +154,7 @@ pub(crate) static CONFIGURATION_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::KeepAlive,
         0x04,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::KnownPacks,
@@ -162,9 +162,19 @@ pub(crate) static CONFIGURATION_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::KnownPacks,
+        0x0F,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::UpdateTags,
         0x0D,
         VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+    ),
+    PacketMapping::new(
+        PacketKind::UpdateTags,
+        0x0E,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::RegistryData,
@@ -174,7 +184,7 @@ pub(crate) static CONFIGURATION_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::RegistryData,
         0x07,
-        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_20_5, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -267,7 +277,7 @@ pub(crate) static PLAY_SERVERBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::KeepAlive,
         0x1C,
-        VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_4_1),
     ),
 ];
 
@@ -354,7 +364,12 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::Disconnect,
         0x20,
-        VersionRange::new(ProtocolVersion::V1_21_9, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_21_9, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::Disconnect,
+        0x21,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::DeclareCommands,
@@ -404,7 +419,12 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::DeclareCommands,
         0x10,
-        VersionRange::new(ProtocolVersion::V1_21_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_21_5, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::DeclareCommands,
+        0x11,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::JoinGame,
@@ -492,6 +512,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::JoinGame,
+        0x32,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::JoinGame,
+        0x33,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::PluginMessage,
         0x19,
         VersionRange::new(ProtocolVersion::V1_13, ProtocolVersion::V1_13_2),
@@ -554,7 +584,12 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::PluginMessage,
         0x18,
-        VersionRange::new(ProtocolVersion::V1_21_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_21_5, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::PluginMessage,
+        0x19,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::PlayerAbilities,
@@ -650,6 +685,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         PacketKind::PlayerAbilities,
         0x40,
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
+    ),
+    PacketMapping::new(
+        PacketKind::PlayerAbilities,
+        0x41,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::PlayerAbilities,
+        0x42,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::PlayerPositionAndLook,
@@ -747,6 +792,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::PlayerPositionAndLook,
+        0x49,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::PlayerPositionAndLook,
+        0x4A,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::KeepAlive,
         0x00,
         VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V1_8),
@@ -837,6 +892,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::KeepAlive,
+        0x2D,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::KeepAlive,
+        0x2E,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::ChatMessage,
         0x02,
         VersionRange::new(ProtocolVersion::V1_7_2, ProtocolVersion::V1_8),
@@ -922,6 +987,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::ChatMessage,
+        0x7C,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::ChatMessage,
+        0x7D,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::BossBar,
         0x0C,
         VersionRange::new(ProtocolVersion::V1_9, ProtocolVersion::V1_14_4),
@@ -959,7 +1034,12 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
     PacketMapping::new(
         PacketKind::BossBar,
         0x09,
-        VersionRange::new(ProtocolVersion::V1_21_5, ProtocolVersion::V26_2),
+        VersionRange::new(ProtocolVersion::V1_21_5, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::BossBar,
+        0x0A,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::PlayerInfo,
@@ -1057,6 +1137,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::PlayerInfo,
+        0x47,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::PlayerInfo,
+        0x48,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::TitleLegacy,
         0x45,
         VersionRange::new(ProtocolVersion::V1_8, ProtocolVersion::V1_11_1),
@@ -1152,6 +1242,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::TitleSetTitle,
+        0x74,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::TitleSetTitle,
+        0x75,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::TitleSetSubTitle,
         0x57,
         VersionRange::new(ProtocolVersion::V1_17, ProtocolVersion::V1_17_1),
@@ -1212,6 +1312,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::TitleSetSubTitle,
+        0x72,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::TitleSetSubTitle,
+        0x73,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::TitleTimes,
         0x5A,
         VersionRange::new(ProtocolVersion::V1_17, ProtocolVersion::V1_17_1),
@@ -1270,6 +1380,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         PacketKind::TitleTimes,
         0x73,
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
+    ),
+    PacketMapping::new(
+        PacketKind::TitleTimes,
+        0x75,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::TitleTimes,
+        0x76,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::PlayerListHeader,
@@ -1382,6 +1502,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::PlayerListHeader,
+        0x7D,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::PlayerListHeader,
+        0x7E,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::SpawnPosition,
         0x4C,
         VersionRange::new(ProtocolVersion::V1_19_3, ProtocolVersion::V1_19_3),
@@ -1427,6 +1557,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
     ),
     PacketMapping::new(
+        PacketKind::SpawnPosition,
+        0x63,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::SpawnPosition,
+        0x64,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
+    ),
+    PacketMapping::new(
         PacketKind::GameEvent,
         0x20,
         VersionRange::new(ProtocolVersion::V1_20_3, ProtocolVersion::V1_20_3),
@@ -1450,6 +1590,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         PacketKind::GameEvent,
         0x26,
         VersionRange::new(ProtocolVersion::V1_21_9, ProtocolVersion::V26_2),
+    ),
+    PacketMapping::new(
+        PacketKind::GameEvent,
+        0x27,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::GameEvent,
+        0x28,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
     PacketMapping::new(
         PacketKind::ChunkWithLight,
@@ -1480,6 +1630,16 @@ pub(crate) static PLAY_CLIENTBOUND: &[PacketMapping] = &[
         PacketKind::ChunkWithLight,
         0x2D,
         VersionRange::new(ProtocolVersion::V26_1, ProtocolVersion::V26_2),
+    ),
+    PacketMapping::new(
+        PacketKind::ChunkWithLight,
+        0x2E,
+        VersionRange::new(ProtocolVersion::V26_3, ProtocolVersion::V26_3),
+    ),
+    PacketMapping::new(
+        PacketKind::ChunkWithLight,
+        0x2F,
+        VersionRange::new(ProtocolVersion::V26_4, ProtocolVersion::V26_4_1),
     ),
 ];
 

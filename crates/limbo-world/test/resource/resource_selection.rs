@@ -46,8 +46,8 @@ fn given_every_embedded_resource_when_re_encoded_then_the_bytes_are_unchanged() 
 
 #[test]
 fn given_the_two_ladders_when_counted_then_every_shipped_resource_is_reachable() {
-    assert_eq!(CODEC_LADDER.len(), 19);
-    assert_eq!(TAG_LADDER.len(), 11);
+    assert_eq!(CODEC_LADDER.len(), 21);
+    assert_eq!(TAG_LADDER.len(), 13);
 }
 
 #[test]

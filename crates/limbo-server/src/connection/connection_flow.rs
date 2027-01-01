@@ -28,7 +28,7 @@ fn refused(message: &str) -> ConnectionAction {
 /// Drives one connection from its first byte to the play phase.
 ///
 /// Holds no socket and performs no I/O: every step is a decoded packet in and a list of
-/// actions out. That is what lets the whole login sequence be replayed for all 51
+/// actions out. That is what lets the whole login sequence be replayed for all 54
 /// versions in a unit test.
 #[derive(Debug, Clone)]
 pub struct ConnectionFlow {

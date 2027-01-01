@@ -20,7 +20,7 @@ pub mod buffer {
     pub use packet_decode_error::PacketDecodeError;
     pub use protocol_read::ProtocolRead;
     pub use protocol_write::ProtocolWrite;
-    pub use write_compound::write_compound;
+    pub use write_compound::{write_compound, write_nbt_value};
 }
 
 pub mod packet {

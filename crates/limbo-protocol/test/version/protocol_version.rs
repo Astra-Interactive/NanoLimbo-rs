@@ -34,7 +34,7 @@ fn given_a_number_outside_the_table_when_resolved_then_no_version_is_returned() 
         -1,
         0,
         6,           // gap between 1.7.6 (5) and 1.8 (47)
-        777,         // one past the newest release
+        780,         // one past the newest release
         0x4000_0001, // snapshots set the high bits
         i32::MAX,
     ];
