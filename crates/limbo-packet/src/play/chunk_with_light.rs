@@ -141,8 +141,6 @@ impl ChunkWithLight<'_> {
         }
     }
 
-    /// 26.3 switched from Java's `toLongArray` to `toByteArray`: the same bits in
-    /// little-endian bytes, without the trailing zero ones.
     fn write_bit_set<B>(buffer: &mut B, version: ProtocolVersion, words: &[i64])
     where
         B: BufMut + ?Sized,

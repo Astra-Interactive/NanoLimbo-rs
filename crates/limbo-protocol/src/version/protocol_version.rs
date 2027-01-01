@@ -179,11 +179,8 @@ impl ProtocolVersion {
     pub const V26_1: Self = Self(775);
     /// Minecraft 26.2.
     pub const V26_2: Self = Self(776);
-    /// Minecraft 26.3.
     pub const V26_3: Self = Self(777);
-    /// Minecraft 26.4.
     pub const V26_4: Self = Self(778);
-    /// Minecraft 26.4.1.
     pub const V26_4_1: Self = Self(779);
 
     /// Oldest supported release, and the fallback layout used to reject a client

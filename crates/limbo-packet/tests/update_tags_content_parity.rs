@@ -31,7 +31,6 @@ use sha2::{Digest, Sha256};
 /// The oldest client the server sends update tags to.
 const FIRST_TAGGED_VERSION: ProtocolVersion = ProtocolVersion::V1_20_5;
 
-/// The newest client the Java build behind the fixture knows.
 const LAST_FIXTURE_VERSION: ProtocolVersion = ProtocolVersion::V26_2;
 
 /// How many versions the fixture describes, so a shrunken file fails the run.
@@ -148,7 +147,7 @@ fn encode_for(registry: &UpdateTagsRegistry, version: ProtocolVersion) -> Vec<u8
 }
 
 #[test]
-fn given_the_fixture_when_read_then_it_still_covers_every_version_that_receives_tags() {
+fn given_the_fixture_when_read_then_it_still_covers_every_tagged_version_up_to_its_last() {
     let fixture = load_fixture();
     let entries = json_array(&fixture, "entries");
 

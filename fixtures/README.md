@@ -38,8 +38,8 @@ ping version string and log output.
 
 ## `packets/clientbound.json`
 
-Every clientbound packet the server can send, encoded for every version it is sent to,
-grouped by shared encoding. Payloads only — the id prefix is not included, because the id
+Every clientbound packet the server can send, encoded for every version up to 26.2 it is
+sent to, grouped by shared encoding. Payloads only — the id prefix is not included, because the id
 is recorded separately.
 
 Each entry also lists the packet id per version. This is **not** an independent oracle —

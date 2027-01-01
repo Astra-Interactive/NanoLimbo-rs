@@ -177,7 +177,6 @@ impl JoinGame<'_> {
         }
         if version >= ProtocolVersion::V26_3 {
             buffer.write_var_int(self.game_mode);
-            // An optional number: zero for none, otherwise the value plus one.
             buffer.write_var_int(self.previous_game_mode + 1);
         } else {
             buffer.put_u8(self.game_mode as u8);

@@ -57,11 +57,6 @@ where
     write_root(buffer, &encode_named_root(compound)?, version)
 }
 
-/// Like [`write_compound`], for a root of any type.
-///
-/// The encoder only accepts a compound as the root, so any other value is encoded as the
-/// single, empty-named field of a compound: between that compound's header and its end tag
-/// lie exactly the bytes of a named root.
 pub fn write_nbt_value<B>(
     buffer: &mut B,
     value: &Value,
