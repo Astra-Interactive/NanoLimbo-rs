@@ -6,7 +6,7 @@ use limbo_text::chat::Component;
 ///
 /// The state machine decides *what* happens and in *what order*; the runtime that owns
 /// the socket decides how. Keeping the two apart is what makes the whole login sequence
-/// testable without a client, across all 51 versions, in milliseconds.
+/// testable without a client, across all 54 versions, in milliseconds.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ConnectionAction {
     /// The client named its protocol version. Both codecs must follow.

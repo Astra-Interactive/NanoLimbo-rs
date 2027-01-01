@@ -23,7 +23,7 @@ pub struct JoinGame<'a> {
     pub hardcore: bool,
     /// Vanilla game mode number; `3` is spectator, which is what holds a player still.
     pub game_mode: i32,
-    /// Game mode the player left, or `-1` for none. Written as a signed byte.
+    /// Game mode the player left, or `-1` for none.
     pub previous_game_mode: i32,
     pub dimension: &'a VersionedDimension,
     /// World generator name, read only before 1.16.
@@ -172,17 +172,27 @@ impl JoinGame<'_> {
             buffer.write_string(self.dimension.key());
         }
         buffer.write_string(self.dimension.key());
-        buffer.put_i64(self.seed);
-        buffer.put_u8(self.game_mode as u8);
-        buffer.put_u8(self.previous_game_mode as u8);
+        if version < ProtocolVersion::V26_4 {
+            buffer.put_i64(self.seed);
+        }
+        if version >= ProtocolVersion::V26_3 {
+            buffer.write_var_int(self.game_mode);
+            // An optional number: zero for none, otherwise the value plus one.
+            buffer.write_var_int(self.previous_game_mode + 1);
+        } else {
+            buffer.put_u8(self.game_mode as u8);
+            buffer.put_u8(self.previous_game_mode as u8);
+        }
     }
 
     fn write_trailing_flags<B>(&self, buffer: &mut B, version: ProtocolVersion)
     where
         B: BufMut + ?Sized,
     {
-        if version >= ProtocolVersion::V1_16 {
+        if (ProtocolVersion::V1_16..ProtocolVersion::V26_4).contains(&version) {
             write_bool(buffer, self.debug);
+        }
+        if version >= ProtocolVersion::V1_16 {
             write_bool(buffer, self.flat);
         }
         if version >= ProtocolVersion::V1_19 {

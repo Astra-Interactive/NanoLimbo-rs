@@ -51,6 +51,10 @@ impl ClientboundPacket for LoginSuccess<'_> {
         if version >= ProtocolVersion::V26_2 {
             buffer.write_uuid(self.session_id);
         }
+        if version >= ProtocolVersion::V26_4 {
+            // Flags to enable encryption and compression, of which the limbo uses neither.
+            buffer.put_u8(0);
+        }
 
         Ok(())
     }

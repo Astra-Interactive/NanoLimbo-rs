@@ -48,6 +48,9 @@ fn given_a_protocol_version_when_a_codec_is_selected_then_it_matches_the_java_ch
         (ProtocolVersion::V1_21_11, "codec_1_21_11.nbt"),
         (ProtocolVersion::V26_1, "codec_26_1.nbt"),
         (ProtocolVersion::V26_2, "codec_26_2.nbt"),
+        (ProtocolVersion::V26_3, "codec_26_3.nbt"),
+        (ProtocolVersion::V26_4, "codec_26_4.nbt"),
+        (ProtocolVersion::V26_4_1, "codec_26_4.nbt"),
     ];
 
     for (version, resource) in expected {

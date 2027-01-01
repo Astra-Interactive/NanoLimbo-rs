@@ -219,7 +219,7 @@ async fn given_every_supported_version_when_a_client_joins_then_it_reaches_the_p
     let address = start_server().await;
 
     // Run the versions together rather than one after another. Each client waits out a
-    // quiet period to know the burst has ended, and fifty-one of those in sequence is
+    // quiet period to know the burst has ended, and fifty-four of those in sequence is
     // most of a minute of doing nothing.
     let joins: Vec<_> = ProtocolVersion::all()
         .map(|version| {

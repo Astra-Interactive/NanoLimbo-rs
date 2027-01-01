@@ -28,7 +28,7 @@ It has paid for itself twice so far:
 | Repository | `PrismarineJS/minecraft-data` |
 | Commit | `3d75720098b35bdacaa9a6ba56bb9f53e93a9a66` |
 | Generated | 2026-09-07 |
-| Versions covered | 48 of the 51 the server supports |
+| Versions covered | 48 of the 54 the server supports |
 
 The `source` object inside `packet_ids.json` repeats the commit and date, so the file is
 self-describing even when read on its own.
@@ -43,6 +43,9 @@ them rather than passing silently:
 | 1.7.2 | 4 | upstream ships only 1.7.10 for the 1.7 line (protocol 5) |
 | 1.14.2 | 485 | upstream jumps from 1.14.1 (480) to 1.14.3 (490) |
 | 26.2 | 776 | not released upstream yet |
+| 26.3 | 777 | not released upstream yet |
+| 26.4 | 778 | not released upstream yet |
+| 26.4.1 | 779 | not released upstream yet |
 
 Where upstream names a release differently from us but shares the protocol number, the
 number wins: `pc/1.7` (1.7.10) covers protocol 5, `pc/1.19.2` covers 760, `pc/1.21.3` covers

@@ -6,7 +6,7 @@ Two independent oracles live here, and the distinction matters:
 
 | Directory | Oracle | Proves |
 |---|---|---|
-| `text/`, `uuid/` | [Nan1t/NanoLimbo](https://github.com/Nan1t/NanoLimbo), the implementation being ported | the port is byte-equivalent to a build that has run in production across all 51 versions |
+| `text/`, `uuid/` | [Nan1t/NanoLimbo](https://github.com/Nan1t/NanoLimbo), the implementation being ported | the port is byte-equivalent to a build that has run in production across the 51 versions up to 26.2 |
 | `minecraft-data/` | [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data) | the tables are right independently of Java, so a bug shared by both implementations is still caught |
 
 Do not mistake the `packets/` ids for a third oracle: they are Java's own, and inherit
@@ -25,7 +25,7 @@ against Java can never find because the port would reproduce them exactly:
 ## `text/components.json`
 
 Output of `ByteMessage.writeComponent` for every text input `settings.yml` can carry,
-across all 51 supported versions. Encodings are grouped by the versions that share them,
+across the 51 versions up to 26.2. Encodings are grouped by the versions that share them,
 which keeps the file small and makes the profile boundaries legible — for example a
 component carrying a hover event splits four ways, at 1.16, 1.20.3 and 1.21.5.
 

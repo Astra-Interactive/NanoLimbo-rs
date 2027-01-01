@@ -17,6 +17,16 @@ use crate::resource::VersionMatch;
 /// client the registry of a different release.
 pub(crate) static CODEC_LADDER: &[ResourceSelection] = &[
     ResourceSelection::new(
+        "codec_26_4.nbt",
+        include_bytes!("../../resources/dimension/codec_26_4.nbt"),
+        VersionMatch::AtLeast(ProtocolVersion::V26_4),
+    ),
+    ResourceSelection::new(
+        "codec_26_3.nbt",
+        include_bytes!("../../resources/dimension/codec_26_3.nbt"),
+        VersionMatch::AtLeast(ProtocolVersion::V26_3),
+    ),
+    ResourceSelection::new(
         "codec_26_2.nbt",
         include_bytes!("../../resources/dimension/codec_26_2.nbt"),
         VersionMatch::AtLeast(ProtocolVersion::V26_2),
@@ -205,7 +215,7 @@ fn find_legacy_dimension(
 
 /// Every dimension codec the server can send, decoded once at startup.
 ///
-/// Ports Java's `DimensionRegistry`. Decoding all nineteen codecs eagerly costs a few
+/// Ports Java's `DimensionRegistry`. Decoding every codec eagerly costs a few
 /// milliseconds before the listener binds and turns a corrupt resource into a startup
 /// failure rather than a disconnect for the first client of that version.
 pub struct DimensionRegistry {

@@ -31,6 +31,9 @@ use sha2::{Digest, Sha256};
 /// The oldest client the server sends update tags to.
 const FIRST_TAGGED_VERSION: ProtocolVersion = ProtocolVersion::V1_20_5;
 
+/// The newest client the Java build behind the fixture knows.
+const LAST_FIXTURE_VERSION: ProtocolVersion = ProtocolVersion::V26_2;
+
 /// How many versions the fixture describes, so a shrunken file fails the run.
 const EXPECTED_VERSIONS: usize = 11;
 
@@ -156,7 +159,7 @@ fn given_the_fixture_when_read_then_it_still_covers_every_version_that_receives_
         .map(|entry| i32::try_from(json_i64(entry, "protocol")).expect("a protocol number"))
         .collect();
     let expected: Vec<i32> = ProtocolVersion::all()
-        .filter(|version| *version >= FIRST_TAGGED_VERSION)
+        .filter(|version| (FIRST_TAGGED_VERSION..=LAST_FIXTURE_VERSION).contains(version))
         .map(ProtocolVersion::number)
         .collect();
 
